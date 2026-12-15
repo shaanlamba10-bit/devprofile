@@ -1,0 +1,3 @@
+export function languages(repos){const counts={};for(const r of repos)if(!r.fork&&r.language)counts[r.language]=(counts[r.language]||0)+1;const total=Object.values(counts).reduce((a,b)=>a+b,0);return Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([name,count])=>({name,count,percent:Math.round(count/total*100)}));}
+export function top(repos){return [...repos].sort((a,b)=>b.stargazers_count-a.stargazers_count).slice(0,5);}
+export function activity(repos,now=new Date()){const months={};for(let i=11;i>=0;i--){const d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()-i,1));months[d.toISOString().slice(0,7)]=0;}for(const r of repos){const k=r.pushed_at?.slice(0,7);if(k in months)months[k]++;}return Object.entries(months);}
